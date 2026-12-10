@@ -1,0 +1,12 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="MOHIPC_MOHI2022.Northwind_Dw"
+  DTS:DTSID="{0EDB2FBC-2B2F-4573-8015-EC8E8036EC5C}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=MOHIPC\MOHI2022;Initial Catalog=Northwind_Dw;Provider=SQLNCLI11.1;Integrated Security=SSPI;Application Name=SSIS-ETLProject_Mohi-{0EDB2FBC-2B2F-4573-8015-EC8E8036EC5C}MOHIPC\MOHI2022.Northwind_Dw;Auto Translate=False;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>
