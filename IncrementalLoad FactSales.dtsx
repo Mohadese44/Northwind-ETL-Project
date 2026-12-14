@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Incremental Load FactSales"
   DTS:PackageType="5"
-  DTS:VersionBuild="40"
-  DTS:VersionGUID="{C45F7B7A-F026-4FFA-9C96-F21E729D50BE}">
+  DTS:VersionBuild="48"
+  DTS:VersionGUID="{131DD906-C593-402D-A8FA-B2DF65F4F172}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables>
@@ -151,6 +151,319 @@
                       refId="Package\Incremental load changed Orders\Add CustomerKey Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
                       dataType="i4"
                       lineageId="Package\Incremental load changed Orders\Add CustomerKey Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Incremental load changed Orders\ADD OrderDateKey"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="ADD OrderDateKey"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Incremental load changed Orders\ADD OrderDateKey.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Incremental load changed Orders\ADD OrderDateKey.Inputs[Derived Column Input].Columns[OrderDate]"
+                      cachedDataType="dbDate"
+                      cachedName="OrderDate"
+                      lineageId="Package\Incremental load changed Orders\Select Changed Orders From OLTP.Outputs[OLE DB Source Output].Columns[OrderDate]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Incremental load changed Orders\ADD OrderDateKey.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Incremental load changed Orders\ADD OrderDateKey.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Incremental load changed Orders\ADD OrderDateKey.Outputs[Derived Column Output].Columns[OrderDateKey]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Incremental load changed Orders\ADD OrderDateKey.Outputs[Derived Column Output].Columns[OrderDateKey]"
+                      name="OrderDateKey"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_I4)((DT_I4)[YEAR](#{Package\Incremental load changed Orders\Select Changed Orders From OLTP.Outputs[OLE DB Source Output].Columns[OrderDate]}) * 10000 + (DT_I4)[MONTH](#{Package\Incremental load changed Orders\Select Changed Orders From OLTP.Outputs[OLE DB Source Output].Columns[OrderDate]}) * 100 + (DT_I4)[DAY](#{Package\Incremental load changed Orders\Select Changed Orders From OLTP.Outputs[OLE DB Source Output].Columns[OrderDate]}))</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_I4)((DT_I4)YEAR(OrderDate) * 10000 + (DT_I4)MONTH(OrderDate) * 100 + (DT_I4)DAY(OrderDate))</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Incremental load changed Orders\ADD OrderDateKey.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Incremental load changed Orders\ADD OrderDateKey.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Incremental load changed Orders\ADD OrderDateKey.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Incremental load changed Orders\ADD OrderDateKey.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Incremental load changed Orders\ADD OrderDateKey.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Incremental load changed Orders\ADD OrderDateKey.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Incremental load changed Orders\Incremental Load To FactSales"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Incremental Load To FactSales"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[FactSales]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Incremental load changed Orders\Incremental Load To FactSales.Connections[OleDbConnection]"
+                  connectionManagerID="{0EDB2FBC-2B2F-4573-8015-EC8E8036EC5C}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[MOHIPC_MOHI2022.Northwind_Dw]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Incremental load changed Orders\Incremental Load To FactSales.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Incremental load changed Orders\Incremental Load To FactSales.Inputs[OLE DB Destination Input].Columns[OrderID]"
+                      cachedDataType="i4"
+                      cachedName="OrderID"
+                      externalMetadataColumnId="Package\Incremental load changed Orders\Incremental Load To FactSales.Inputs[OLE DB Destination Input].ExternalColumns[OrderID]"
+                      lineageId="Package\Incremental load changed Orders\Select Changed Orders From OLTP.Outputs[OLE DB Source Output].Columns[OrderID]" />
+                    <inputColumn
+                      refId="Package\Incremental load changed Orders\Incremental Load To FactSales.Inputs[OLE DB Destination Input].Columns[Freight]"
+                      cachedDataType="cy"
+                      cachedName="Freight"
+                      externalMetadataColumnId="Package\Incremental load changed Orders\Incremental Load To FactSales.Inputs[OLE DB Destination Input].ExternalColumns[Freight]"
+                      lineageId="Package\Incremental load changed Orders\Select Changed Orders From OLTP.Outputs[OLE DB Source Output].Columns[Freight]" />
+                    <inputColumn
+                      refId="Package\Incremental load changed Orders\Incremental Load To FactSales.Inputs[OLE DB Destination Input].Columns[Quantity]"
+                      cachedDataType="i2"
+                      cachedName="Quantity"
+                      externalMetadataColumnId="Package\Incremental load changed Orders\Incremental Load To FactSales.Inputs[OLE DB Destination Input].ExternalColumns[Quantity]"
+                      lineageId="Package\Incremental load changed Orders\Select Changed Orders From OLTP.Outputs[OLE DB Source Output].Columns[Quantity]" />
+                    <inputColumn
+                      refId="Package\Incremental load changed Orders\Incremental Load To FactSales.Inputs[OLE DB Destination Input].Columns[UnitPrice]"
+                      cachedDataType="cy"
+                      cachedName="UnitPrice"
+                      externalMetadataColumnId="Package\Incremental load changed Orders\Incremental Load To FactSales.Inputs[OLE DB Destination Input].ExternalColumns[UnitPrice]"
+                      lineageId="Package\Incremental load changed Orders\Select Changed Orders From OLTP.Outputs[OLE DB Source Output].Columns[UnitPrice]" />
+                    <inputColumn
+                      refId="Package\Incremental load changed Orders\Incremental Load To FactSales.Inputs[OLE DB Destination Input].Columns[SalesAmount]"
+                      cachedDataType="cy"
+                      cachedName="SalesAmount"
+                      externalMetadataColumnId="Package\Incremental load changed Orders\Incremental Load To FactSales.Inputs[OLE DB Destination Input].ExternalColumns[SalesAmount]"
+                      lineageId="Package\Incremental load changed Orders\Select Changed Orders From OLTP.Outputs[OLE DB Source Output].Columns[SalesAmount]" />
+                    <inputColumn
+                      refId="Package\Incremental load changed Orders\Incremental Load To FactSales.Inputs[OLE DB Destination Input].Columns[DiscountAmount]"
+                      cachedDataType="r4"
+                      cachedName="DiscountAmount"
+                      externalMetadataColumnId="Package\Incremental load changed Orders\Incremental Load To FactSales.Inputs[OLE DB Destination Input].ExternalColumns[DiscountAmount]"
+                      lineageId="Package\Incremental load changed Orders\Select Changed Orders From OLTP.Outputs[OLE DB Source Output].Columns[DiscountAmount]" />
+                    <inputColumn
+                      refId="Package\Incremental load changed Orders\Incremental Load To FactSales.Inputs[OLE DB Destination Input].Columns[NetAmount]"
+                      cachedDataType="r4"
+                      cachedName="NetAmount"
+                      externalMetadataColumnId="Package\Incremental load changed Orders\Incremental Load To FactSales.Inputs[OLE DB Destination Input].ExternalColumns[NetAmount]"
+                      lineageId="Package\Incremental load changed Orders\Select Changed Orders From OLTP.Outputs[OLE DB Source Output].Columns[NetAmount]" />
+                    <inputColumn
+                      refId="Package\Incremental load changed Orders\Incremental Load To FactSales.Inputs[OLE DB Destination Input].Columns[EmployeeKey]"
+                      cachedDataType="i4"
+                      cachedName="EmployeeKey"
+                      externalMetadataColumnId="Package\Incremental load changed Orders\Incremental Load To FactSales.Inputs[OLE DB Destination Input].ExternalColumns[EmployeeKey]"
+                      lineageId="Package\Incremental load changed Orders\Lookup EmployeeKey.Outputs[Lookup Match Output].Columns[EmployeeKey]" />
+                    <inputColumn
+                      refId="Package\Incremental load changed Orders\Incremental Load To FactSales.Inputs[OLE DB Destination Input].Columns[ProductKey]"
+                      cachedDataType="i4"
+                      cachedName="ProductKey"
+                      externalMetadataColumnId="Package\Incremental load changed Orders\Incremental Load To FactSales.Inputs[OLE DB Destination Input].ExternalColumns[ProductKey]"
+                      lineageId="Package\Incremental load changed Orders\Lookup ProductKey.Outputs[Lookup Match Output].Columns[ProductKey]" />
+                    <inputColumn
+                      refId="Package\Incremental load changed Orders\Incremental Load To FactSales.Inputs[OLE DB Destination Input].Columns[ShipperKey]"
+                      cachedDataType="i4"
+                      cachedName="ShipperKey"
+                      externalMetadataColumnId="Package\Incremental load changed Orders\Incremental Load To FactSales.Inputs[OLE DB Destination Input].ExternalColumns[ShipperKey]"
+                      lineageId="Package\Incremental load changed Orders\Lookup ShipperKey.Outputs[Lookup Match Output].Columns[ShipperKey]" />
+                    <inputColumn
+                      refId="Package\Incremental load changed Orders\Incremental Load To FactSales.Inputs[OLE DB Destination Input].Columns[CustomerKey]"
+                      cachedDataType="i4"
+                      cachedName="CustomerKey"
+                      externalMetadataColumnId="Package\Incremental load changed Orders\Incremental Load To FactSales.Inputs[OLE DB Destination Input].ExternalColumns[CustomerKey]"
+                      lineageId="Package\Incremental load changed Orders\Add CustomerKey Column.Outputs[Derived Column Output].Columns[CustomerKey]" />
+                    <inputColumn
+                      refId="Package\Incremental load changed Orders\Incremental Load To FactSales.Inputs[OLE DB Destination Input].Columns[OrderDateKey]"
+                      cachedDataType="i4"
+                      cachedName="OrderDateKey"
+                      externalMetadataColumnId="Package\Incremental load changed Orders\Incremental Load To FactSales.Inputs[OLE DB Destination Input].ExternalColumns[OrderDateKey]"
+                      lineageId="Package\Incremental load changed Orders\ADD OrderDateKey.Outputs[Derived Column Output].Columns[OrderDateKey]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Incremental load changed Orders\Incremental Load To FactSales.Inputs[OLE DB Destination Input].ExternalColumns[OrderID]"
+                      dataType="i4"
+                      name="OrderID" />
+                    <externalMetadataColumn
+                      refId="Package\Incremental load changed Orders\Incremental Load To FactSales.Inputs[OLE DB Destination Input].ExternalColumns[EmployeeKey]"
+                      dataType="i4"
+                      name="EmployeeKey" />
+                    <externalMetadataColumn
+                      refId="Package\Incremental load changed Orders\Incremental Load To FactSales.Inputs[OLE DB Destination Input].ExternalColumns[CustomerKey]"
+                      dataType="i4"
+                      name="CustomerKey" />
+                    <externalMetadataColumn
+                      refId="Package\Incremental load changed Orders\Incremental Load To FactSales.Inputs[OLE DB Destination Input].ExternalColumns[ProductKey]"
+                      dataType="i4"
+                      name="ProductKey" />
+                    <externalMetadataColumn
+                      refId="Package\Incremental load changed Orders\Incremental Load To FactSales.Inputs[OLE DB Destination Input].ExternalColumns[OrderDateKey]"
+                      dataType="i4"
+                      name="OrderDateKey" />
+                    <externalMetadataColumn
+                      refId="Package\Incremental load changed Orders\Incremental Load To FactSales.Inputs[OLE DB Destination Input].ExternalColumns[ShipperKey]"
+                      dataType="i4"
+                      name="ShipperKey" />
+                    <externalMetadataColumn
+                      refId="Package\Incremental load changed Orders\Incremental Load To FactSales.Inputs[OLE DB Destination Input].ExternalColumns[UnitPrice]"
+                      dataType="numeric"
+                      name="UnitPrice"
+                      precision="19"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Incremental load changed Orders\Incremental Load To FactSales.Inputs[OLE DB Destination Input].ExternalColumns[Quantity]"
+                      dataType="i4"
+                      name="Quantity" />
+                    <externalMetadataColumn
+                      refId="Package\Incremental load changed Orders\Incremental Load To FactSales.Inputs[OLE DB Destination Input].ExternalColumns[SalesAmount]"
+                      dataType="numeric"
+                      name="SalesAmount"
+                      precision="19"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Incremental load changed Orders\Incremental Load To FactSales.Inputs[OLE DB Destination Input].ExternalColumns[DiscountAmount]"
+                      dataType="numeric"
+                      name="DiscountAmount"
+                      precision="19"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Incremental load changed Orders\Incremental Load To FactSales.Inputs[OLE DB Destination Input].ExternalColumns[NetAmount]"
+                      dataType="numeric"
+                      name="NetAmount"
+                      precision="19"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Incremental load changed Orders\Incremental Load To FactSales.Inputs[OLE DB Destination Input].ExternalColumns[Freight]"
+                      dataType="numeric"
+                      name="Freight"
+                      precision="19"
+                      scale="4" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Incremental load changed Orders\Incremental Load To FactSales.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Incremental load changed Orders\Incremental Load To FactSales.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Incremental load changed Orders\Incremental Load To FactSales.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Incremental load changed Orders\Incremental Load To FactSales.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Incremental load changed Orders\Incremental Load To FactSales.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Incremental load changed Orders\Incremental Load To FactSales.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
                       name="ErrorColumn"
                       specialFlags="2" />
                   </outputColumns>
@@ -1073,6 +1386,11 @@ WHERE OD.OrderID IN (SELECT DISTINCT OrderID FROM  Northwind_Dw.DBO.Changed_Orde
               name="Derived Column Output"
               startId="Package\Incremental load changed Orders\Add CustomerKey Column.Outputs[Derived Column Output]" />
             <path
+              refId="Package\Incremental load changed Orders.Paths[Derived Column Output1]"
+              endId="Package\Incremental load changed Orders\Incremental Load To FactSales.Inputs[OLE DB Destination Input]"
+              name="Derived Column Output"
+              startId="Package\Incremental load changed Orders\ADD OrderDateKey.Outputs[Derived Column Output]" />
+            <path
               refId="Package\Incremental load changed Orders.Paths[Lookup Match Output]"
               endId="Package\Incremental load changed Orders\Lookup ShipperKey.Inputs[Lookup Input]"
               name="Lookup Match Output"
@@ -1087,6 +1405,11 @@ WHERE OD.OrderID IN (SELECT DISTINCT OrderID FROM  Northwind_Dw.DBO.Changed_Orde
               endId="Package\Incremental load changed Orders\Add CustomerKey Column.Inputs[Derived Column Input]"
               name="Lookup Match Output"
               startId="Package\Incremental load changed Orders\Lookup ProductKey.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Incremental load changed Orders.Paths[OLE DB Command Output]"
+              endId="Package\Incremental load changed Orders\ADD OrderDateKey.Inputs[Derived Column Input]"
+              name="OLE DB Command Output"
+              startId="Package\Incremental load changed Orders\Return Valid CustomerKey.Outputs[OLE DB Command Output]" />
             <path
               refId="Package\Incremental load changed Orders.Paths[OLE DB Source Output]"
               endId="Package\Incremental load changed Orders\Lookup EmployeeKey.Inputs[Lookup Input]"
@@ -1641,7 +1964,7 @@ WHERE OD.OrderID IN (SELECT DISTINCT OrderID FROM  Northwind_Dw.DBO.Changed_Orde
           TopLeft="286.928572027659,1.67647059158677" />
         <EdgeLayout
           Id="Package\Incremental load changed Orders.Paths[OLE DB Source Output]"
-          TopLeft="409.178572070234,43.2764705915868">
+          TopLeft="409.178572070233,43.2764705915868">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
@@ -1658,9 +1981,7 @@ WHERE OD.OrderID IN (SELECT DISTINCT OrderID FROM  Northwind_Dw.DBO.Changed_Orde
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -1741,22 +2062,72 @@ WHERE OD.OrderID IN (SELECT DISTINCT OrderID FROM  Northwind_Dw.DBO.Changed_Orde
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,30.4294117063904"
+              EndConnector="0,30.42941170639"
               Start="0,0"
-              End="0,22.9294117063904">
+              End="0,22.92941170639">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,22.9294117063904" />
+                    End="0,22.92941170639" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="223.2,41.6"
+          Id="Package\Incremental load changed Orders\Incremental Load To FactSales"
+          TopLeft="303.571429217651,509.752940784349" />
+        <NodeLayout
+          Size="168.8,41.6"
+          Id="Package\Incremental load changed Orders\ADD OrderDateKey"
+          TopLeft="327.142857839259,435.117646677426" />
+        <EdgeLayout
+          Id="Package\Incremental load changed Orders.Paths[OLE DB Command Output]"
+          TopLeft="410.350000670552,403.452940864113">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,31.6647058133129"
+              Start="0,0"
+              End="0,24.1647058133129">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.1647058133129" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Incremental load changed Orders.Paths[Derived Column Output1]"
+          TopLeft="413.357143528455,476.717646677426">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,33.0352941069228"
+              Start="0,0"
+              End="0,25.5352941069228">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.5352941069228" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
@@ -1836,6 +2207,19 @@ WHERE OD.OrderID IN (SELECT DISTINCT OrderID FROM  Northwind_Dw.DBO.Changed_Orde
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Incremental load changed Orders\Incremental Load To FactSales">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
